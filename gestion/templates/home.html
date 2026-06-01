@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 rounded-3 shadow" style="background-color: #1a1a1a; border: 1px solid #333;">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold" style="color: #D4AF37;">Corte y Estilo Profesional</h1>
+        <p class="fs-5 text-secondary" style="color: #cccccc !important;">Encuentra tu sucursal BarberHUB más cercana, revisa la disponibilidad de barberos y agenda tu cita en segundos.</p>
+        <a href="{% url 'agendar' %}" class="btn btn-gold btn-lg mt-3">Agendar una Cita Ahora</a>
+    </div>
+</div>
+
+<h3 class="my-4" style="color: #D4AF37; border-bottom: 1px solid #333; padding-bottom: 10px;">Nuestras Barberías</h3>
+
+<div class="row">
+    {% for s in sucursales %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100" style="background-color: #1a1a1a; border: 1px solid #D4AF37;">
+            <div class="card-body">
+                <h5 class="card-title fw-bold" style="color: #ffffff;">{{ s.nombre }}</h5>
+                <p class="card-text text-secondary" style="color: #aaaaaa !important;">{{ s.direccion }} - {{ s.ciudad }}</p>
+                <a href="{{ s.mapa_url }}" class="btn btn-outline-gold btn-sm" target="_blank">Ver Ubicación</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Aún no hay barberías registradas. Ve al panel de administración para añadir la primera.</p>
+    {% endfor %}
+</div>
+{% endblock %}
